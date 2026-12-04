@@ -1,108 +1,35 @@
-# Sistema de Gestão para Pequenos Negócios de Prestação de Serviços
+# IA generativa e tempo de resolução de issues em código maduro
 
-Projeto Integrador VI – Engenharia de Software
-Pontifícia Universidade Católica de Campinas (PUC-Campinas)
-**Orientadora:** Prof.ª Sílvia C. de Matos Soares
-**Equipe:** Time 12
+Projeto Final – 12576 Métodos de Computação Experimental e Quantitativa (PUC-Campinas, 2º sem. 2026)
+Equipe: Rafael Fabrini, Eduardo Neves de Aguiar, Luiz Antonio Polydoro
 
----
+## Pergunta
+Em repositórios de código aberto maduros, permitir assistentes de IA generativa altera o tempo que
+desenvolvedores experientes levam para resolver uma issue, em comparação com proibir o uso?
 
-## 📋 Sobre o projeto
+H0: μ_IA = μ_SEM (médias de ln do tempo total) · H1 (bilateral): μ_IA ≠ μ_SEM · α = 0,05
 
-Sistema web de agendamento e gestão voltado para pequenos negócios de prestação de serviços (como barbearias e salões de beleza), permitindo que clientes agendem horários com profissionais específicos e que administradores acompanhem indicadores de desempenho do negócio.
+## Dados (não redistribuídos: a base não declara licença)
+- Fonte: METR, *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity*
+  (Becker et al., 2025, arXiv:2507.09089)
+- Repositório: https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs
+- Arquivo: `data_complete.csv`, commit `7ff2d76` (23/02/2026), acesso em 01/12/2026
 
-### Por quê (Why)
-Pequenos negócios de serviços frequentemente perdem tempo e clientes com agendamentos manuais, falta de visibilidade sobre horários disponíveis e ausência de dados para tomada de decisão.
-
-### Como (How)
-Um sistema simples, com agendamento por profissional, notificações automáticas por e-mail e um dashboard com indicadores financeiros e operacionais.
-
-### O quê (What)
-Uma plataforma web onde o cliente escolhe o profissional, visualiza a agenda dele e marca um horário; o profissional gerencia sua disponibilidade; e o administrador acompanha receita e atendimentos por meio de um dashboard.
-
----
-
-## 👥 Equipe
-
-| Integrante | Papel |
-|---|---|
-| Luiz | Scrum Master |
-| Airton | Front-end |
-| Rafael | Back-end |
-| Eduardo | Banco de Dados / Revisão de Documentação |
-| Guilherme | Documentação |
-
----
-
-## ⚙️ Funcionalidades principais
-
-- Seleção de profissional pelo cliente, seguida da visualização da agenda individual daquele profissional
-- Se o horário desejado não estiver disponível, o cliente deve escolher outro profissional (sem fila de espera ou realocação automática)
-- Notificações automáticas por e-mail:
-  - **Cliente:** data, hora, local e nome do profissional
-  - **Administrador/profissional:** data, hora e nome do cliente
-- Tela para o profissional bloquear manualmente horários em sua agenda
-- Dashboard administrativo com:
-  - Receita mensal comparada entre todos os meses
-  - Clientes atendidos por profissional/mês
-  - Receita semanal total
-
----
-
-## 🛠️ Tecnologias
-
-- **Desenvolvimento assistido por IA:** [Base44](https://base44.com)
-- **Metodologia:** Scrum, com sprints de 2 semanas (Sprint 0 a Sprint 5)
-- **Gestão de tarefas:** GitHub Projects (Kanban)
-- **Formatação da documentação acadêmica:** ABNT
-
-> Este projeto também considera a integração de notificações via WhatsApp (API oficial da Twilio) como possível diferencial, atualmente posicionada como trabalho futuro na documentação acadêmica.
-
----
-
-## 📁 Estrutura do repositório
-
-```
-Time12-SistemaGestao/
-├── frontend/
-├── backend/
-├── database/
-│   ├── migrations/
-│   └── seeds/
-├── docs/
-│   ├── especificacao/
-│   ├── apresentacoes/
-│   └── diagramas/
-├── .github/
-│   └── ISSUE_TEMPLATE/
-├── .gitignore
-└── README.md
-```
-
----
-
-## 🗂️ Metodologia de trabalho
-
-O projeto é conduzido em 6 sprints de 2 semanas cada (Sprint 0 a Sprint 5), organizadas em um board Kanban no GitHub Projects, com tickets vinculados a milestones e responsáveis definidos.
-
-Fluxo do board:
-`Backlog` → `To Do (Sprint atual)` → `In Progress` → `Em Revisão` → `Concluído`
-
----
-
-## 🚀 Como rodar o projeto localmente
-
-> _A ser preenchido conforme o setup técnico do front-end/back-end for definido._
-
+## Como reexecutar
 ```bash
-# clone o repositório
-git clone <url-do-repositorio>
-
-# instruções de instalação e execução serão adicionadas aqui
+git clone https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs dados/brutos/metr
+cd dados/brutos/metr && git checkout 7ff2d76 && cd ../../..
+pip install -r requirements.txt
+python analise.py dados/brutos/metr/data_complete.csv saida
 ```
+Saídas em `saida/`: `dados_limpos.csv`, `resultados.json` (todos os números do artigo) e `figura1.png`.
 
----
-
-## 📄 Documentação acadêmica
-
-A documentação completa do projeto (especificação, requisitos funcionais e não funcionais, regras de negócio, backlog detalhado) segue as normas ABNT e está disponível em `docs/especificacao/Time 12.docx`.
+## requirements.txt (versões usadas)
+```
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+```
+Conferência: a análise exploratória E2 reproduz o resultado publicado pelos autores
+(+18,8%, IC 95% [1,3%; 39,5%]).
